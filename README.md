@@ -97,32 +97,10 @@ Static host (Vercel / Netlify / GitHub Pages):
 - No build step  
 - Ensure `config.js` has the contract address  
 
----
-
-## Spark submission fields (copy/paste)
-
-| Field | Text |
-|--------|------|
-| **Name** | HashStamp |
-| **Description** | Timestamp file hashes on Monad without uploading the file |
-| **Problem** | I can’t prove when a digital file existed without sharing the file or trusting screenshots |
-| **Solution** | Client-side SHA-256 + onchain stamp (hash, wallet, time) on Monad Testnet; verify by re-hashing |
-| **Category** | Monad Testnet |
-| **Contract address** | `0x9d12E496e241B8412e0842936E0A0b723b06D5B8` |
-| **Project URL** | *(your Vercel / hosted link)* |
-| **Github repo** | *(your public repo URL)* |
-| **Demo video** | *(≤ 3 min — follow demo flow above)* |
-| **Post URL** | *(Twitter/X post — use caption below)* |
 
 ---
 
-## Why this fits Spark
 
-- **Personal problem** I actually have as a builder  
-- **Real onchain action** — not a fake toast  
-- **One clear feature** done end-to-end (stamp + verify)  
-- **No AI slop UI** — simple product surface  
-- **Not a tutorial clone** (not todo / weather / generic NFT mint)  
 
 ---
 
