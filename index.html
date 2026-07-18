@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HashStamp</title>
+  <meta name="description" content="Timestamp file hashes on Monad without uploading the file." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="file-banner" class="file-banner hidden">
+    <strong>Use the local server for wallets.</strong>
+    Double‑click <code>START.bat</code> → open <code>http://localhost:8765</code>
+  </div>
+
+  <header class="top">
+    <div class="brand">HashStamp</div>
+    <div class="top-actions">
+      <span id="net-pill" class="pill">Not connected</span>
+      <button type="button" id="btn-connect" class="btn btn-ink">Connect wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Prove a file existed — without uploading it.</h1>
+      <p class="lead">
+        Hash on your device, stamp on <strong>Monad Testnet</strong>.
+        Later, verify the same file against the chain.
+      </p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1. Stamp</h2>
+        <p class="card-sub">File never leaves your browser. Only the hash is stamped.</p>
+
+        <div id="drop" class="drop" tabindex="0" role="button">
+          <input type="file" id="file" hidden />
+          <p class="drop-title">Choose a file</p>
+          <p class="drop-sub" id="file-meta">Click or drop · any type</p>
+        </div>
+
+        <label class="label" for="label">Label (optional)</label>
+        <input id="label" class="input" type="text" maxlength="80" placeholder="thesis-v3.pdf" />
+
+        <div class="hash-box">
+          <div class="hash-row">
+            <span class="hash-k">SHA-256</span>
+            <button type="button" id="btn-copy-hash" class="linkish hidden">Copy</button>
+          </div>
+          <code id="hash-out" class="hash-out">—</code>
+        </div>
+
+        <button type="button" id="btn-stamp" class="btn btn-accent btn-block" disabled>
+          Stamp on Monad
+        </button>
+        <p id="stamp-status" class="status"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Verify</h2>
+        <p class="card-sub">Same file → same hash → onchain match.</p>
+
+        <div id="drop-v" class="drop" tabindex="0" role="button">
+          <input type="file" id="file-v" hidden />
+          <p class="drop-title">Choose a file</p>
+          <p class="drop-sub" id="file-meta-v">Click or drop to check</p>
+        </div>
+
+        <label class="label" for="hash-in">Or paste hash</label>
+        <input id="hash-in" class="input mono" type="text" placeholder="0x…" spellcheck="false" />
+
+        <button type="button" id="btn-verify" class="btn btn-ghost btn-block">Look up</button>
+        <div id="verify-out" class="verify-out"></div>
+      </div>
+    </section>
+
+    <section class="card ledger">
+      <div class="ledger-head">
+        <div>
+          <h2>Your stamps</h2>
+          <p class="card-sub">From the connected address</p>
+        </div>
+        <button type="button" id="btn-refresh" class="btn btn-ghost btn-sm">Refresh</button>
+      </div>
+      <div id="my-stamps" class="stamps-list">
+        <p class="empty">Connect wallet to load stamps.</p>
+      </div>
+    </section>
+
+    <p class="footer-line">
+      built by samwissy ·
+      <a id="contract-link" href="#" target="_blank" rel="noopener">contract</a>
+      ·
+      <a href="https://faucet.monad.xyz" target="_blank" rel="noopener">get testnet MON</a>
+    </p>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
